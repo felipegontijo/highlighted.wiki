@@ -44,16 +44,50 @@ From the application's perspective:
 * Send selection to the server
 * Receive selection and store in user's account in the Database
 * Update User Interface with the new selection
-* Alert user his selection has been saved successfully in the application<br>
+* Alert user his selection has been saved successfully in the application
 
-### Technical Architecture
+
 The application has two parts:
 * Browser extension
 * Web application
 
 The browser extension bridges the user with the web application. It listens for user selections and sends them over to the web application, which is made up of:
-* Front end, built with the Angular framework:
-  * Home Page: with information about the application and options for logging in.
-  * Login Page: for the user to login into the application.
-  * User Page: where the user's saved highlights are displayed.
-* Back end, built with Node.js and the Express framework, and MongoDB for the database.
+* Front end, built with the Angular framework. High-level overview:
+  * Home Page: with information about the application and options for logging in
+  * Login Page: for the user to login into the application
+  * User Page: where the user's Notes and Notebook live
+* Back end, built with Node.js, Express and MongoDB, in the Model-View-Controller pattern. High-level overview:
+  * User: define User account behavior and functionality
+  * Routes: API to handle HTTP requests and routing
+  * Notebook: define Notebook behavior and functionality
+  * Note: define Note behavior and functionality
+  * Database: store all data
+
+
+The technologies chosen for the web application, i.e. MEAN Stack, were such because of a couple of things.<br><br>
+First, JavaScript. Its non-blocking nature makes it a good option for Real Time Applications, being both efficient and responsive. Also, the large adoption, both of the language itself and of its frameworks, make it more effective to troubleshoot, find solutions, reach out to the community, and generally to find good resources. Angular, for example, is maintained by Google, and so its documentation is detailed and extensive, and it has good tutorials and frequent releases. Similarly, Node.js and Express are both widely used as well; there is plenty of good resources both from OpenJS Foundation and the developers community. The OpenJS Foundation is the birthplace of some very popular projects beyond Node and Express, such as Grunt, jQuery, and Webpack. Furthermore, being able to use one language full stack saves time and efforts because of its seamless implementation, and ensures an easier and smooth flow of data throughout the many parts of the application.<br><br>
+Second, MongoDB. Being a NoSQL database, scaling it is much easier because of the flexible nature of data storing with collections instead of the rigid SQL tables, which require each record in a table to have the same fields, for example. In that sense, it is a more natural choice, since the data this application deals with is volatile.<br><br>
+The user interface, as mentioned, will be built with Angular. The way it deals with the views, i.e. in components and modules, makes it a very good fit for this project, making it standardized throughout. There will be three main pages: The home page, the login page, and the user page.
+* The home page will contain general information about the HighlightED Project - the what, why and how. A top navigation bar will provide easy access to the login and download pages
+  * The download page is the extension's download page in the browser store, therefore not actually implemented by this project
+* The login/signup page allows the user to enter her credentials and login into the application. Once logged in, the user is taken to his homepage
+* The user page provides access to the user's saved information, i.e. Notebook and Notes<br>
+
+Regardless of the page the user is in, it is going to be optimized for all screen sizes. User experience is key. Gestalt psychology, usability best practices, and an intuitive user interface make up the totality of the front end.
+
+## Testing
+Testing is an important aspect of building and delivering software, both on code level and user level. On code level, testing tools like Jasmine are to be taken advantage of to ensure efficient and effective code delivery. On the user level, people will be asked to use the software and provide feedback, in the classic Design Thinking methodology. From iteration to feedback to development and redesign, users, advanced and newbies alike, play a significant role in making this project a reality.<br><br>
+Testing is an important aspect of the project because of quality - assuring it achieves the goals detailed in the Goals section:
+* Intuitive user experience;
+* Seamless functionality;
+* Low latency;
+* Reliable data transfer and storage;
+
+Since a piece of software is never a final product, the ever-iterating aspect of developing and shipping it is natural and expected. The goals above will determine those iterations, as well as drive prioritization and implementation. It is of no service an application that is very robust, secure, and reliable, that performs everything it is supposed to, if the user can't find their way around the app. Similarly, a beautiful and intuitive UI doesn't do much on its own, and so there are compromises in both parts. From the feasibility standpoint, the first released version won't be perfect, but the attitude is of perfecting features and layout frequently, according to user feedback. 
+
+## Open Questions
+Due to the time-frame for the application, some considerations are open and won't be addressed at the first moment. Rather, they are to be revisited as the project moves forward, reassessed, and implemented if it turns out to be the case. Some of those considerations include:
+* Progressive Web Application (PWA). Due to the nature of this product, being able to access data offline and install the application in basically any device makes it a very compelling option.
+* Save highlights into third-party solutions, such as Microsoft OneDrive, Google Drive, Dropbox, or other similar services. This is a good option to implement, and gives a good level of freedom to the user.
+* Compatibility with other web browsers. This is open yet mandatory to be addressed. Although Chrome dominates market share, it is irresponsible to have the extension available only for the browser from Google in the long run. As the project moves forward, compatibility with other browsers are to be dealt with and implemented.
+* License. The idea is to make this project open source at some point. It sort of is already. However, this consideration will be addressed more carefully as the project moves on. Maybe after an initial release or a couple more, the plan is to have a specific license in place that favors collaboration in the open source community. The standard license is the one of choice until there is a re-evaluation.
